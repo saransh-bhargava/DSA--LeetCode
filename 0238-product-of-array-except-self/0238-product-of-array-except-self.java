@@ -1,14 +1,12 @@
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
-
         int countZero = 0;
 
         long product = 1;
         for(int num : nums){
             if(num == 0) {
                 countZero++;
-                
             }else{
                 product *= num;
             }
@@ -21,7 +19,6 @@ class Solution {
                 }else{
                     nums[i] = 0;
                 }
-                
             }else if(countZero > 1){
                 nums[i] = 0;
             }else{
