@@ -10,16 +10,15 @@
  */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        ListNode dummy = new ListNode(0, head);
-        ListNode fast = dummy, slow = dummy;
+        ListNode dummy = new ListNode(0,head);
+        ListNode fast = dummy;
 
-        // create a gap of n+1 between fast and slow
-        for (int i = 0; i <= n; i++) {
+        for(int i = 0; i < n ;i++){
             fast = fast.next;
         }
 
-        // move both until fast falls off the end
-        while (fast != null) {
+        ListNode slow = dummy;
+        while(fast.next != null){
             fast = fast.next;
             slow = slow.next;
         }
