@@ -1,22 +1,30 @@
 class Solution {
     public int leastInterval(char[] tasks, int n) {
-        int[] arr = new int[26];
-        for (char ch : tasks) arr[ch - 'A']++;
+        int[] freq = new int[26];
 
-        int remaining = tasks.length;
+        for(char ch : tasks){
+            freq[ch - 'A']++;
+        }
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+        for(int f : freq){
+
+            if(f > 0)  pq.offer(f);
+        }
         int totalTime = 0;
 
-        while (remaining > 0) {
-            Arrays.sort(arr);               // ascending, so the largest is at index 25
-            int curr = 0;
-            for (int i = 25; i >= 0 && curr < n + 1; i--) {
-                if (arr[i] > 0) {
-                    arr[i]--;
-                    curr++;
-                    remaining--;
-                }
+        while(!pq.isEmpty()){
+            List<Integer> temp = new ArrayList<>();
+            int done = 0;
+
+            for(int i = 0; i < n + 1 && !pq.isEmpty(); i++){
+                int f = pq.poll();
+                if(f > 1) temp.add(f - 1);
+                done++;
             }
-            totalTime += remaining == 0 ? curr : n + 1;
+            pq.addAll(temp);
+            totalTime   += pq.isEmpty() ? done : n + 1;
+            
         }
         return totalTime;
     }
