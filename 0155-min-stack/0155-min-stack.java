@@ -1,8 +1,9 @@
 class MinStack {
-    Deque<Integer> stack = new ArrayDeque<>();
-    Deque<Integer> minStack = new ArrayDeque<>();
+    Deque<Integer> stack;
+    Deque<Integer> minStack;
     public MinStack() {
-        
+        this.stack = new ArrayDeque<>();
+        this.minStack  = new ArrayDeque<>();
     }
     
     public void push(int value) {
