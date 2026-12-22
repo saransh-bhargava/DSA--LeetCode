@@ -1,28 +1,22 @@
 class Solution {
     public int carFleet(int target, int[] position, int[] speed) {
-        int n = position.length;
-
-        int[][] mat = new int[n][2];
-
-        for(int i = 0; i < n; i++){
-            mat[i][0] = position[i];
-            mat[i][1] = speed[i];
+        int size = position.length;
+        int[][] matrix = new int[size][2];
+        for(int i = 0; i < size; i++){
+            matrix[i][0] = position[i];
+            matrix[i][1] = speed[i];
         }
 
-        Arrays.sort(mat, (a,b) -> b[0] - a[0]);
-
-
-        int carFleets = 0;
-        double lastFleetTime = 0;
-
-        for(int[] car : mat ){
-            double time = (double) (target - car[0]) / car[1];
-
-            if(time > lastFleetTime){
-                carFleets++;
-                lastFleetTime = time;
-            }
+        Arrays.sort(matrix, (a,b) -> Integer.compare(a[0], b[0]));
+        int result = 0;
+        double slowest = 0;
+        for(int i = size - 1 ; i >= 0; i--){
+           double time = (double) (target - matrix[i][0]) / matrix[i][1];
+           if(time > slowest){
+            result++;
+            slowest = time;
+           }
         }
-        return carFleets;
+        return result;
     }
 }
